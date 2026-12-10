@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CommonModule, Location } from '@angular/common';
@@ -7,7 +8,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
-import { Observable } from 'rxjs'; 
 
 import { DocenteService } from '../docente.service';
 import { ConferenceService } from '../conference.service';
@@ -37,17 +37,27 @@ export class ReporteAlumnosComponent implements OnInit {
   nombreConferencia: string = 'Cargando...';
   nombreGrupo: string = 'Cargando...';
   docenteName: string = 'Cargando...';
-  
+
   asistencias: any[] = [];
-  displayedColumns: string[] = ['foto', 'nombre', 'control', 'status', 'fecha'];
-  
+
+  // Columnas del reporte de asistencia
+  // Incluye la nueva columna de hora de salida
+  displayedColumns: string[] = [
+    'foto',
+    'nombre',
+    'control',
+    'status',
+    'fecha',
+    'fechaSalida'
+  ];
+
   isLoading = true;
   errorMessage: string = '';
 
   constructor(
     private route: ActivatedRoute,
     private location: Location,
-    private docenteService: DocenteService, 
+    private docenteService: DocenteService,
     private conferenceService: ConferenceService,
     private grupoService: GrupoService
   ) {}
@@ -59,7 +69,7 @@ export class ReporteAlumnosComponent implements OnInit {
     if (idConfParam && idGrupoParam) {
       this.idConferencia = +idConfParam;
       this.idGrupo = +idGrupoParam;
-      
+
       this.cargarDatosCompletos();
     } else {
       this.errorMessage = 'Faltan parámetros en la URL.';
@@ -70,23 +80,42 @@ export class ReporteAlumnosComponent implements OnInit {
   cargarDatosCompletos() {
     this.isLoading = true;
 
+    // Obtener información de la conferencia
     this.conferenceService.getConferences().subscribe({
       next: (data: any[]) => {
-        const conf = data.find(c => c.id_conferencia === this.idConferencia || c.id === this.idConferencia);
-        if (conf) this.nombreConferencia = conf.nombre_conferencia;
+        const conf = data.find(
+          c => c.id_conferencia === this.idConferencia ||
+               c.id === this.idConferencia
+        );
+
+        if (conf) {
+          this.nombreConferencia = conf.nombre_conferencia;
+        }
       }
     });
 
+    // Obtener información del grupo
     this.grupoService.getGrupos().subscribe({
       next: (data: any[]) => {
-        const grupo = data.find(g => g.id_grupo === this.idGrupo);
-        if (grupo) this.nombreGrupo = grupo.nombre;
+        const grupo = data.find(
+          g => g.id_grupo === this.idGrupo
+        );
+
+        if (grupo) {
+          this.nombreGrupo = grupo.nombre;
+        }
       }
     });
-    
+
+    // Obtener información del docente
     this.cargarDocente();
-   
-    this.docenteService.getAsistencias(this.idConferencia!, this.idGrupo!).subscribe({
+
+    // Obtener registros de asistencia,
+    // incluyendo fecha de entrada y fecha de salida
+    this.docenteService.getAsistencias(
+      this.idConferencia!,
+      this.idGrupo!
+    ).subscribe({
       next: (data) => {
         this.asistencias = data;
         this.isLoading = false;
@@ -100,15 +129,17 @@ export class ReporteAlumnosComponent implements OnInit {
   }
 
   cargarDocente() {
-      this.grupoService.getDocenteByGroupId(this.idGrupo!).subscribe({
-          next: (data) => {
-              this.docenteName = data.docenteNombre;
-          },
-          error: (err) => {
-              console.error('Error cargando docente', err);
-              this.docenteName = 'No asignado / Error';
-          }
-      });
+    this.grupoService.getDocenteByGroupId(
+      this.idGrupo!
+    ).subscribe({
+      next: (data) => {
+        this.docenteName = data.docenteNombre;
+      },
+      error: (err) => {
+        console.error('Error cargando docente', err);
+        this.docenteName = 'No asignado / Error';
+      }
+    });
   }
 
   volver() {

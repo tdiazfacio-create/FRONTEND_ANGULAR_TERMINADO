@@ -3,6 +3,7 @@
   align-items: center;
   margin-bottom: 16px;
 }
+
 .header-container h1 {
   font-size: 1.75rem;
   font-weight: 500;
@@ -10,31 +11,87 @@
   margin-left: 8px;
   color: #333;
 }
+
 .qr-card {
   margin-bottom: 24px;
 }
+
 .qr-content-wrapper {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 8px 16px;
+  flex-wrap: wrap;
+  gap: 16px;
 }
+
 .group-info {
   display: flex;
   flex-direction: column;
 }
+
 .group-info .group-name {
   font-size: 1.1rem;
   font-weight: 500;
   color: #222;
 }
+
 .group-info .group-details {
   font-size: 0.9rem;
   color: #666;
 }
+
+/* IMPLEMENTACIÓN DEL BOTÓN DE EXCEL */
+
+.excel-button,
+.btn-excel,
+button.excel-button,
+button.btn-excel {
+  background-color: #217346 !important;
+  color: #ffffff !important;
+  font-weight: 500;
+  border-radius: 6px;
+  min-height: 40px;
+  transition: background-color 0.3s ease;
+}
+
+.excel-button:hover,
+.btn-excel:hover {
+  background-color: #185c37 !important;
+}
+
+.excel-button mat-icon,
+.btn-excel mat-icon {
+  color: #ffffff;
+}
+
+.excel-button:disabled,
+.btn-excel:disabled {
+  background-color: #cccccc !important;
+  color: #757575 !important;
+}
+
+.excel-button:disabled mat-icon,
+.btn-excel:disabled mat-icon {
+  color: #757575 !important;
+}
+
+/* CONTENEDOR DE BOTONES */
+
+.qr-buttons,
+.action-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* LISTA DE ASISTENCIA */
+
 .attendance-card {
   margin-bottom: 24px;
 }
+
 .attendance-header {
   display: flex;
   justify-content: space-between;
@@ -42,37 +99,57 @@
   flex-wrap: wrap;
   gap: 16px;
 }
+
 .header-left {
   display: flex;
   flex-direction: column;
 }
+
 .attendance-counter {
   font-size: 0.9rem;
   font-weight: 500;
   color: #444;
 }
+
 .search-bar {
   width: 100%;
   margin-bottom: 16px;
 }
+
 .table-container {
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto;
 }
+
 table {
   width: 100%;
 }
+
 .mat-mdc-form-field {
   width: 100%;
 }
-.mat-mdc-cell, .mat-mdc-header-cell {
+
+.mat-mdc-cell,
+.mat-mdc-header-cell {
   padding: 0 12px;
 }
-.mat-row:hover {
+
+.mat-row:hover,
+.mat-mdc-row:hover {
   background-color: #f5f5f5;
 }
 
-/* --- ESTILOS DEL ESTADO VACÍO (NUEVO) --- */
+/* INDICADOR DE CARGA */
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+/* ESTILOS DEL ESTADO VACÍO */
+
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -112,4 +189,159 @@ table {
   margin: 0;
   font-size: 0.95rem;
   color: #757575;
+}
+
+/* ADAPTACIÓN A TABLETAS */
+
+@media screen and (max-width: 1024px) {
+
+  .qr-content-wrapper {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .group-info {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .qr-buttons,
+  .action-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+}
+
+/* ADAPTACIÓN A DISPOSITIVOS MÓVILES */
+
+@media screen and (max-width: 768px) {
+
+  .main-container {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .header-container {
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .header-container h1 {
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+  }
+
+  .qr-card {
+    margin-bottom: 16px;
+  }
+
+  .qr-content-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 0;
+    gap: 12px;
+  }
+
+  .group-info {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .qr-content-wrapper button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .qr-buttons,
+  .action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .excel-button,
+  .btn-excel {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .attendance-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .attendance-header button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .attendance-counter {
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 700px;
+  }
+
+  .mat-mdc-cell,
+  .mat-mdc-header-cell {
+    padding: 0 10px;
+    font-size: 0.85rem;
+  }
+
+  .empty-state {
+    padding: 30px 15px;
+  }
+
+  .empty-state h3 {
+    font-size: 1rem;
+  }
+
+  .empty-state p {
+    font-size: 0.85rem;
+  }
+
+}
+
+/* ADAPTACIÓN A TELÉFONOS PEQUEÑOS */
+
+@media screen and (max-width: 480px) {
+
+  .header-container h1 {
+    font-size: 1.1rem;
+  }
+
+  .group-info .group-name {
+    font-size: 1rem;
+  }
+
+  .group-info .group-details {
+    font-size: 0.85rem;
+  }
+
+  .qr-content-wrapper button {
+    font-size: 0.85rem;
+  }
+
+  .empty-icon-bg {
+    width: 65px;
+    height: 65px;
+  }
+
+  .empty-icon {
+    width: 32px;
+    height: 32px;
+  }
+
 }
